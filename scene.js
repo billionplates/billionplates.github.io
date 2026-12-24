@@ -1,9 +1,9 @@
 // Sahne: Blender'dan gelen pişmiş depo, makineler, tabak dağı, lavabo
-import * as THREE from './three.min.js?v=9a46615b';
-import MODELS from './models.js?v=9a46615b';
-import { MACHINES, season } from './eco.js?v=9a46615b';
-import { PLATES, paint } from './plates.js?v=9a46615b';
-import { Cat } from './cat.view.js?v=9a46615b';
+import * as THREE from './three.min.js?v=f4645f3f';
+import MODELS from './models.js?v=f4645f3f';
+import { MACHINES, season } from './eco.js?v=f4645f3f';
+import { PLATES, paint } from './plates.js?v=f4645f3f';
+import { Cat } from './cat.view.js?v=f4645f3f';
 const { Matrix4: M4, Vector3: V3, Color: C } = THREE, PI = Math.PI;
 export { THREE };
 export const clamp = (x, a, b) => x < a ? a : x > b ? b : x, lerp = (a, b, t) => a + (b - a) * t, sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -52,7 +52,7 @@ export class Scene {
     this.sun = new THREE.DirectionalLight(0xffcf96, 1.5); this.sun.position.set(6.2, 5.2, 3.4); this.sc.add(this.sun); this.uRim = { value: new V3(.03, .1, .42) }; this.uDish = { value: null };
     this.mats = { p: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .42 }), m: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .27, metalness: 1 }), g: new THREE.MeshStandardMaterial({ color: 0xcfeaf5, transparent: true, opacity: .22, roughness: .03, metalness: .1, depthWrite: false }), e: new THREE.MeshBasicMaterial({ vertexColors: true, color: new C(2.6, 2.6, 2.6) }) };
     this.glow = ctex(cv(64, 64, x => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.35, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); })); this.star = ctex(cv(64, 64, x => { x.translate(32, 32); x.fillStyle = '#fff'; for (const [a, b] of [[30, 3.5], [16, 2.5]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const t = i * PI / 4, q = i % 2 ? b : a; x.lineTo(Math.cos(t) * q, Math.sin(t) * q); } x.fill(); x.rotate(PI / 4); } }));
-    this.plates(); this.hand(); this.rigs(); this.shafts(); this.parts(); this.wall(); this.cat = new Cat(geo, this.mats); this.sc.add(this.cat.g); if (this.yil) try { const { Xmas } = await import('./xmas.js?v=9a46615b'); this.xm = new Xmas(geo, this.mats, this.glow, this.pmat.uniforms.h); this.sc.add(this.xm.g); this.cat.yil = true; } catch (e) { console.warn('süsler', e); } await this.venue(v); this.q = Math.min(devicePixelRatio || 1, 1.75); this.k = 1; this.own = {}; this.pop = {}; this.view = 0; this.vx = this.vz = 0; this.tx = 0; this.tz = 0; this.cut = null;
+    this.plates(); this.hand(); this.rigs(); this.shafts(); this.parts(); this.wall(); this.cat = new Cat(geo, this.mats); this.sc.add(this.cat.g); if (this.yil) try { const { Xmas } = await import('./xmas.js?v=f4645f3f'); this.xm = new Xmas(geo, this.mats, this.glow, this.pmat.uniforms.h); this.sc.add(this.xm.g); this.cat.yil = true; } catch (e) { console.warn('süsler', e); } await this.venue(v); this.q = Math.min(devicePixelRatio || 1, 1.75); this.k = 1; this.own = {}; this.pop = {}; this.view = 0; this.vx = this.vz = 0; this.tx = 0; this.tz = 0; this.cut = null;
   }
   // Mekânı yükler; eskisi bellekten silinir. Yükleme bitmeden eskisine dokunulmaz.
   async venue(v) {

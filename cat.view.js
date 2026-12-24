@@ -1,6 +1,6 @@
 // Salonun kedisi: gezer, oturur, uyur, tezgâha çıkar. Dokununca mırlar.
-import { Group, Mesh, Vector3 as V3 } from './three.min.js?v=9a46615b';
-import CAT from './cat.js?v=9a46615b';
+import { Group, Mesh, Vector3 as V3 } from './three.min.js?v=f4645f3f';
+import CAT from './cat.js?v=f4645f3f';
 const P = Math.PI, HIP = new V3(0, .3, -.24), rnd = (a, b) => a + Math.random() * (b - a), ease = (a, b, k) => a + (b - a) * k;
 const SPOTS = [[0, -3.3], [-5, -3.3], [5, -3.3], [-2.6, -3.4], [2.6, -3.4], [-6, -9.9], [6, -9.9], [-2, -9.9], [2.5, -9.9]], XSPOTS = [...SPOTS.slice(0, 5), [0, -8.1], [0, -8.1]], DESK = new V3(-1.52, 1.54, -.7);
 export class Cat {
