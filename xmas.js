@@ -1,6 +1,6 @@
 // Yılbaşı süsleri: ağaç, ışıklar, kar. Yalnız mevsiminde yüklenir.
-import { Group, Mesh, Points, BufferGeometry, Float32BufferAttribute, ShaderMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments, PlaneGeometry, CustomBlending, OneFactor, OneMinusSrcAlphaFactor, Vector3 as V3 } from './three.min.js?v=94ce7ce7';
-import NOEL from './noel.js?v=94ce7ce7';
+import { Group, Mesh, Points, BufferGeometry, Float32BufferAttribute, ShaderMaterial, MeshBasicMaterial, LineBasicMaterial, LineSegments, PlaneGeometry, CustomBlending, OneFactor, OneMinusSrcAlphaFactor, Vector3 as V3 } from './three.min.js?v=9a46615b';
+import NOEL from './noel.js?v=9a46615b';
 const COL = [[1, .3, .22], [1, .78, .32], [.35, .9, .5], [.4, .66, 1], [1, .5, .85]], K = .76, AT = new V3(0, 0, -9.9);
 const pts = (o, m) => { const g = new BufferGeometry(); for (const k in o) g.setAttribute(k, new Float32BufferAttribute(o[k][0], o[k][1])); const p = new Points(g, m); p.frustumCulled = false; return p; };
 export class Xmas {

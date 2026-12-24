@@ -1,9 +1,9 @@
 // Bir Milyar Tabak – oyun akışı ve arayüz
-import * as E from './eco.js?v=94ce7ce7';
-import { PLATES, RARITY, thumb, draw as drawPlate } from './plates.js?v=94ce7ce7';
-import { Scene, THREE, clamp, lerp, sm, rnd, pick } from './scene.js?v=94ce7ce7';
-import { Sound } from './sound.js?v=94ce7ce7';
-import * as K from './save.js?v=94ce7ce7';
+import * as E from './eco.js?v=9a46615b';
+import { PLATES, RARITY, thumb, draw as drawPlate } from './plates.js?v=9a46615b';
+import { Scene, THREE, clamp, lerp, sm, rnd, pick } from './scene.js?v=9a46615b';
+import { Sound } from './sound.js?v=9a46615b';
+import * as K from './save.js?v=9a46615b';
 const VER = document.documentElement.dataset.v || '', $ = id => document.getElementById(id), V3 = THREE.Vector3;
 let s = K.loadLocal(), warned = false; const save = force => { if (!K.saveLocal(s, force) && !warned) { warned = true; toast('Bu tarayıcı kayıt tutmuyor. Menüden kayıt kodunu al.', true); } };
 const S = new Scene(), snd = new Sound(); let T = 0, last = 0, tab = 'm', buyN = 1, combo = 0, comboT = 0, ev = null, lastEv = '', thumbs = {}, dirtyUI = true, uiT = 0, scrub = 0, scrubV = 0, paused = true;
